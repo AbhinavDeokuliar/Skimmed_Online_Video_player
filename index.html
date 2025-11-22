@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0" />
+		<title>Custom Segment Video Player</title>
+		<link
+			rel="stylesheet"
+			href="style.css" />
+	</head>
+	<body>
+		<div class="container">
+			<header>
+				<h1>Custom Video Player</h1>
+				<p>Play specific video segments for customer showcases</p>
+			</header>
+
+			<div class="player-container">
+				<div id="player"></div>
+
+				<div class="controls">
+					<div class="input-group">
+						<label for="youtube-url">YouTube Video URL:</label>
+						<input
+							type="text"
+							id="youtube-url"
+							placeholder="https://www.youtube.com/watch?v=VIDEO_ID" />
+					</div>
+
+					<div class="input-group">
+						<label for="name-section-input"
+							>Name Recitation Section:</label
+						>
+						<input
+							type="text"
+							id="name-section-input"
+							placeholder="Example: 8:20-9:50 or 500-590" />
+						<small
+							>The section where customer names are being recited. Use
+							MM:SS format (8:20) or seconds (500)</small
+						>
+					</div>
+
+					<div class="input-group">
+						<label for="customer-segments"
+							>Customer Specific Segments (within name section):</label
+						>
+						<textarea
+							id="customer-segments"
+							placeholder="Example: 9:15-9:20, 9:35-9:40 or 555-560, 575-580"
+							rows="3"></textarea>
+						<small
+							>Specific timestamps for this customer within the name
+							section. Use MM:SS format (9:15) or seconds (555)</small
+						>
+					</div>
+
+					<div class="input-group">
+						<label for="customer-name">Customer Name (optional):</label>
+						<input
+							type="text"
+							id="customer-name"
+							placeholder="Enter customer name" />
+					</div>
+
+					<div class="button-group">
+						<button
+							id="load-video"
+							class="btn btn-primary">
+							Load Video
+						</button>
+						<button
+							id="play-video"
+							class="btn btn-success"
+							disabled>
+							Play Video
+						</button>
+						<button
+							id="pause-video"
+							class="btn btn-warning"
+							disabled>
+							Pause
+						</button>
+						<button
+							id="reset-player"
+							class="btn btn-secondary">
+							Reset
+						</button>
+					</div>
+				</div>
+
+				<div class="segment-info">
+					<div id="current-segment">Current Segment: None</div>
+					<div id="progress-bar">
+						<div id="progress-fill"></div>
+					</div>
+					<div id="time-display">00:00 / 00:00</div>
+				</div>
+
+				<div class="segments-list">
+					<h3>Customer Segments:</h3>
+					<ul id="segments-display"></ul>
+				</div>
+			</div>
+
+			<div class="instructions">
+				<h3>How to Use:</h3>
+				<ol>
+					<li>Paste a YouTube video URL</li>
+					<li>
+						Enter the name recitation section timeframe using either:
+						<ul>
+							<li>MM:SS format: 8:20-9:50</li>
+							<li>Seconds format: 500-590</li>
+						</ul>
+					</li>
+					<li>
+						Enter customer-specific segments within that section using
+						either format:
+						<ul>
+							<li>MM:SS format: 9:15-9:20, 9:35-9:40</li>
+							<li>Seconds format: 555-560, 575-580</li>
+						</ul>
+					</li>
+					<li>Optionally enter a customer name for personalization</li>
+					<li>
+						Click "Load Video" then "Play Video" - it will play normally
+						but only show customer segments during name section
+					</li>
+				</ol>
+			</div>
+		</div>
+
+		<script src="https://www.youtube.com/iframe_api"></script>
+		<script src="script.js"></script>
+	</body>
+</html>
